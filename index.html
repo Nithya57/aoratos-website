@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aoratos Tech Solutions — IT, Software &amp; Business Process Outsourcing, Kochi</title>
+<meta name="description" content="Aoratos Tech Solutions Pvt. Ltd. builds websites, apps, software and back-office operations for growing businesses — from Kochi, Kerala, for clients everywhere.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Manrope:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" href="assets/logo.jpeg" type="image/jpeg">
+<link rel="stylesheet" href="style.css">
+
+<style>
+  /* ============ PROFESSIONAL ANIMATION LAYER ============ */
+  /* Respect users who prefer reduced motion */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  html { scroll-behavior: smooth; }
+
+  /* ---- Hero orb ambient float ---- */
+  .hero-orb {
+    animation: orbFloat 14s ease-in-out infinite;
+    will-change: transform;
+  }
+  .hero-orb-1 { animation-delay: 0s; }
+  .hero-orb-2 { animation-delay: -6s; }
+
+  @keyframes orbFloat {
+    0%   { transform: translate3d(0, 0, 0) scale(1); }
+    33%  { transform: translate3d(18px, -24px, 0) scale(1.05); }
+    66%  { transform: translate3d(-14px, 16px, 0) scale(0.97); }
+    100% { transform: translate3d(0, 0, 0) scale(1); }
+  }
+
+  /* ---- Hero entrance ---- */
+  .hero .wrap h1,
+  .hero .wrap .eyebrow,
+  .hero .wrap .lede,
+  .hero .wrap .hero-cta {
+    opacity: 0;
+    animation: heroRise 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+  .hero .wrap h1        { animation-delay: 0.05s; }
+  .hero .wrap .eyebrow   { animation-delay: 0.18s; }
+  .hero .wrap .lede      { animation-delay: 0.30s; }
+  .hero .wrap .hero-cta  { animation-delay: 0.42s; }
+
+  @keyframes heroRise {
+    from { opacity: 0; transform: translateY(22px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ---- Scroll-reveal base state ---- */
+  .reveal-on-scroll {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: opacity, transform;
+  }
+  .reveal-on-scroll.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Stagger children within a group by DOM order */
+  .channels .channel.reveal-on-scroll:nth-child(1) { transition-delay: 0.05s; }
+  .channels .channel.reveal-on-scroll:nth-child(2) { transition-delay: 0.14s; }
+  .channels .channel.reveal-on-scroll:nth-child(3) { transition-delay: 0.23s; }
+  .channels .channel.reveal-on-scroll:nth-child(4) { transition-delay: 0.32s; }
+  .channels .channel.reveal-on-scroll:nth-child(5) { transition-delay: 0.41s; }
+
+  .card-grid .card.reveal-on-scroll:nth-child(1) { transition-delay: 0.05s; }
+  .card-grid .card.reveal-on-scroll:nth-child(2) { transition-delay: 0.16s; }
+  .card-grid .card.reveal-on-scroll:nth-child(3) { transition-delay: 0.27s; }
+
+  .section-head.reveal-on-scroll { transition-delay: 0s; }
+
+  /* ---- Micro-interactions ---- */
+  .channel {
+    transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+                box-shadow 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+                border-color 0.45s ease;
+  }
+  .channel:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 18px 40px -18px rgba(0,0,0,0.25);
+  }
+  .channel h3 { transition: color 0.3s ease; }
+
+  .card {
+    transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+                box-shadow 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 16px 36px -18px rgba(0,0,0,0.22);
+  }
+  .card .icon {
+    transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .card:hover .icon {
+    transform: scale(1.12) rotate(-4deg);
+  }
+
+  /* Buttons: subtle lift + sheen */
+  .btn { position: relative; overflow: hidden; transition: transform 0.3s ease, box-shadow 0.3s ease; }
+  .btn:hover { transform: translateY(-2px); }
+  .btn-primary:hover { box-shadow: 0 12px 28px -12px rgba(0,0,0,0.35); }
+  .btn::after {
+    content: "";
+    position: absolute;
+    top: 0; left: -60%;
+    width: 40%; height: 100%;
+    background: linear-gradient(120deg, transparent, rgba(255,255,255,0.35), transparent);
+    transform: skewX(-20deg);
+    transition: left 0.6s ease;
+    pointer-events: none;
+  }
+  .btn:hover::after { left: 130%; }
+
+  /* Nav links underline sweep */
+  .nav-links a {
+    position: relative;
+    transition: color 0.3s ease;
+  }
+  .nav-links a::after {
+    content: "";
+    position: absolute;
+    left: 0; bottom: -4px;
+    width: 0; height: 2px;
+    background: currentColor;
+    transition: width 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .nav-links a:hover::after,
+  .nav-links a[aria-current="page"]::after {
+    width: 100%;
+  }
+
+  /* Split section fade-in on scroll (reuses reveal-on-scroll if present, else gentle default) */
+  .split > div { transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.16,1,0.3,1); }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <nav class="nav">
+    <a href="index.html" class="brand"><img src="assets/logo.jpeg" alt="Aoratos Tech Solutions logo" class="brand-mark"><span>AORATOS<small>Tech Solutions Pvt. Ltd.</small></span></a>
+    <ul class="nav-links">
+      <li><a href="index.html" aria-current="page">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="career.html">Careers</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <button class="menu-toggle" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+  </nav>
+</header>
+
+<main>
+
+  <section class="hero on-dark">
+    <div class="hero-orb hero-orb-1"></div>
+    <div class="hero-orb hero-orb-2"></div>
+    <div class="wrap">
+      <div style="max-width:720px;margin:0 auto;text-align:center;">
+        <h1>Welcome to Aoratos</h1>
+        <p class="eyebrow" style="justify-content:center;white-space:nowrap;margin-top:14px;">Innovate . Integrate . Elevate</p>
+        <p class="lede" style="margin:18px auto 0;">We build the software, IT infrastructure and back-office operations that run quietly behind your business — websites, apps, support desks, data teams — so all your customers ever see is the result.</p>
+        <div class="hero-cta" style="justify-content:center;">
+          <a class="btn btn-outline" href="services.html">See all services</a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div class="on-dark" style="background:var(--ink);"><div class="wrap"><div class="js-pulse" data-h="40"></div></div></div>
+
+  <!-- ============ INTRO / ABOUT SNIPPET ============ -->
+  <section class="section">
+    <div class="wrap split">
+      <div class="reveal-on-scroll">
+        <p class="eyebrow">What we do</p>
+        <h2 style="margin-top:16px;">One partner for the work that keeps a business running.</h2>
+      </div>
+      <div class="reveal-on-scroll">
+        <p class="lede">Most companies stitch together a web developer, a marketing freelancer, a support vendor and an outsourcing agency — and manage all four separately. Aoratos replaces that with a single, accountable team: we design and build your digital presence, then staff and run the operations behind it.</p>
+        <a class="btn btn-ghost" href="about.html" style="margin-top:22px;">More about Aoratos</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SERVICE CHANNELS ============ -->
+  <section class="section dim">
+    <div class="wrap">
+      <div class="section-head reveal-on-scroll">
+        <p class="eyebrow">What we cover</p>
+        <h2>Thirty services, one point of contact.</h2>
+        <p class="lede">Every engagement sits inside one of five channels — pick one to start, or combine several as you grow.</p>
+      </div>
+      <div class="channels">
+        <a class="channel reveal-on-scroll" href="services.html#technology">
+
+          <h3>Technology &amp; Development</h3>
+          <p>Websites, mobile apps, custom software, AI &amp; automation, ERP/CRM, data analytics, QA.</p>
+        </a>
+        <a class="channel reveal-on-scroll" href="services.html#it-cloud">
+          
+          <h3>IT, Cloud &amp; Security</h3>
+          <p>IT support, cloud infrastructure, cybersecurity and technical helpdesk services.</p>
+        </a>
+        <a class="channel reveal-on-scroll" href="services.html#design-marketing">
+          
+          <h3>Design &amp; Marketing</h3>
+          <p>Digital marketing, SEO, social media, graphic design and UI/UX.</p>
+        </a>
+        <a class="channel reveal-on-scroll" href="services.html#bpo">
+         
+          <h3>Business Process Outsourcing</h3>
+          <p>Voice, chat &amp; email support, data entry, back office, virtual assistants, lead generation.</p>
+        </a>
+        <a class="channel reveal-on-scroll" href="services.html#hr-finance">
+          
+          <h3>HR &amp; Finance Outsourcing</h3>
+          <p>Recruitment (RPO), bookkeeping, payroll, document verification and KYC processing.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ WHY CHOOSE US ============ -->
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head reveal-on-scroll">
+        <p class="eyebrow">Why Aoratos</p>
+        <h2>Built to be invisible where it counts — and reliable everywhere else.</h2>
+      </div>
+      <div class="card-grid">
+        <div class="card reveal-on-scroll">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
+          <h3>One team, fewer handoffs</h3>
+          <p>Development, support and operations sit under one roof, so nothing gets lost between vendors.</p>
+        </div>
+        <div class="card reveal-on-scroll">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 20V10M12 20V4M20 20v-7"/></svg></div>
+          <h3>Scales with your stage</h3>
+          <p>Start with one service, add channels as you grow — no re-onboarding, no re-explaining your business.</p>
+        </div>
+        <div class="card reveal-on-scroll">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 12l2 2 4-4M20.5 12a8.5 8.5 0 1 1-17 0 8.5 8.5 0 0 1 17 0z"/></svg></div>
+          <h3>Process you can audit</h3>
+          <p>Clear reporting on every engagement — support tickets, campaign metrics, back-office throughput.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="brand" style="color:var(--paper);"><img src="assets/logo.jpeg" alt="Aoratos Tech Solutions logo" class="brand-mark"><span>AORATOS</span></a>
+        <p>Aoratos Tech Solutions Pvt. Ltd. — technology, marketing and outsourcing services from Palarivattom, Kochi, Kerala.</p>
+        <div class="footer-social">
+          <a href="tel:+917994274290" aria-label="Call us"><svg viewBox="0 0 24 24" fill="none" stroke="var(--paper)" stroke-width="1.8"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></a>
+          <a href="mailto:aoratostechsolutions@gmail.com" aria-label="Email us"><svg viewBox="0 0 24 24" fill="none" stroke="var(--paper)" stroke-width="1.8"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg></a>
+          <a href="https://www.instagram.com/aoratostech?utm_source=qr&igsh=MW91dWc2M3FnZ3ZyNw%3D%3D" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="var(--paper)" stroke-width="1.8"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></a>
+        </div>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="about.html">About us</a></li>
+          <li><a href="career.html">Careers</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Channels</h4>
+        <ul>
+          <li><a href="services.html#technology">Technology &amp; Development</a></li>
+          <li><a href="services.html#design-marketing">Design &amp; Marketing</a></li>
+          <li><a href="services.html#bpo">Business Process Outsourcing</a></li>
+          <li><a href="services.html#hr-finance">HR &amp; Finance</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="tel:+917994274290">+91 79942 74290</a></li>
+          <li><a href="mailto:aoratostechsolutions@gmail.com">aoratostechsolutions@gmail.com</a></li>
+          <li><a href="https://www.instagram.com/aoratostech?utm_source=qr&igsh=MW91dWc2M3FnZ3ZyNw%3D%3D" target="_blank" rel="noopener">@aoratostech</a></li>
+          <li>Palarivattom, Kochi, Kerala, India</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+<script>
+  (function () {
+    var targets = document.querySelectorAll('.reveal-on-scroll');
+    if (!('IntersectionObserver' in window) || !targets.length) {
+      targets.forEach(function (el) { el.classList.add('is-visible'); });
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+    targets.forEach(function (el) { io.observe(el); });
+
+    // Footer year (in case script.js doesn't already set it)
+    var yearEl = document.querySelector('[data-year]');
+    if (yearEl && !yearEl.textContent.trim()) {
+      yearEl.textContent = new Date().getFullYear();
+    }
+  })();
+</script>
+</body>
+</html>

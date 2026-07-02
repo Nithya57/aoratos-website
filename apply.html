@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Apply — Aoratos Tech Solutions</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+
+<style>
+
+/* ================= PAGE ================= */
+body{
+  margin:0;
+  font-family:"Manrope", Arial;
+  background:#ffffff;
+  color:#111;
+}
+
+/* ================= FORM ================= */
+.form-wrapper{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:80px 20px;
+}
+
+.form-card{
+  width:100%;
+  max-width:520px;
+
+  background:#fff;
+  border:1px solid #e5e5e5;
+  border-radius:14px;
+
+  padding:35px;
+
+  box-shadow:0 10px 30px rgba(0,0,0,0.08);
+}
+
+.form-card h2{
+  font-family:"Sora";
+  font-size:24px;
+  margin-bottom:5px;
+}
+
+.form-card p{
+  font-size:14px;
+  color:#555;
+  margin-bottom:20px;
+}
+
+/* inputs */
+input, textarea, select{
+  width:100%;
+  padding:12px 14px;
+  margin:10px 0;
+
+  border:1px solid #ddd;
+  border-radius:10px;
+
+  font-family:"Manrope";
+  font-size:14px;
+
+  outline:none;
+}
+
+input:focus,
+textarea:focus,
+select:focus{
+  border-color:#4f46e5;
+  box-shadow:0 0 0 3px rgba(79,70,229,0.15);
+}
+
+/* button */
+button{
+  width:100%;
+  padding:13px;
+
+  background:#4f46e5;
+  color:white;
+
+  border:none;
+  border-radius:10px;
+
+  font-weight:600;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+button:hover{
+  background:#3730a3;
+}
+
+/* ================= FOOTER (YOUR FULL FOOTER) ================= */
+.site-footer{
+  background:#0f0f10;
+  color:#fff;
+  padding:60px 20px 20px;
+  margin-top:60px;
+}
+
+.footer-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:30px;
+}
+
+.site-footer a{
+  color:rgba(255,255,255,0.7);
+  text-decoration:none;
+}
+
+.site-footer a:hover{
+  color:#fff;
+}
+
+.footer-social svg{
+  width:18px;
+  height:18px;
+  margin-right:10px;
+}
+
+.footer-bottom{
+  text-align:center;
+  margin-top:30px;
+  font-size:13px;
+  opacity:0.6;
+  border-top:1px solid rgba(255,255,255,0.1);
+  padding-top:15px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- ================= HEADER ================= -->
+<header class="site-header">
+  <nav class="nav">
+
+    <a href="index.html" class="brand">
+      <img src="assets/logo.jpeg" class="brand-mark">
+      <span>AORATOS<small>Tech Solutions Pvt. Ltd.</small></span>
+    </a>
+
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="career.html">Careers</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+
+  </nav>
+</header>
+
+<!-- ================= FORM ================= -->
+<main>
+
+<section class="form-wrapper">
+
+  <div class="form-card">
+
+    <h2>Apply Now</h2>
+    <p>Select a service and submit your details</p>
+
+    <form action="https://formsubmit.co/aoratostechsolutions@gmail.com" method="POST">
+
+      <input type="hidden" name="_subject" value="New Service Application - Aoratos">
+
+      <input type="text" name="name" placeholder="Full Name" required>
+      <input type="email" name="email" placeholder="Email Address" required>
+      <input type="text" name="phone" placeholder="Phone Number" required>
+
+      <select name="category" required>
+        <option value="">Select Service</option>
+        <option>Website Development</option>
+        <option>Mobile App Development</option>
+        <option>Software Development</option>
+        <option>Software Testing</option>
+        <option>AI & Automation Solutions</option>
+        <option>IT Support</option>
+        <option>Cloud Services</option>
+        <option>Cybersecurity</option>
+        <option>Technical Support</option>
+        <option>Digital Marketing</option>
+        <option>SEO Services</option>
+        <option>Social Media Management</option>
+        <option>Graphic Design</option>
+        <option>UI/UX Design</option>
+        <option>Customer Support (Voice)</option>
+        <option>Chat Support</option>
+        <option>Email Support</option>
+        <option>Data Entry</option>
+        <option>Virtual Assistant</option>
+        <option>HR Recruitment (RPO)</option>
+        <option>Accounting & Bookkeeping</option>
+        <option>Payroll Processing</option>
+        <option>KYC Processing</option>
+      </select>
+
+      <textarea name="message" rows="5" placeholder="Describe your requirement"></textarea>
+
+      <button type="submit">Submit Application</button>
+
+    </form>
+
+  </div>
+
+</section>
+
+</main>
+
+<!-- ================= FOOTER (FULL TOGETHER) ================= -->
+<<footer class="site-footer">
+  <div class="wrap">
+
+    <div class="footer-grid">
+
+      <div class="footer-brand">
+        <a href="index.html" class="brand" style="color:var(--paper);">
+          <img src="assets/logo.jpeg" alt="Aoratos Tech Solutions logo" class="brand-mark">
+          <span>AORATOS</span>
+        </a>
+
+        <p>
+          Aoratos Tech Solutions Pvt. Ltd. — technology, marketing and outsourcing services from Palarivattom, Kochi, Kerala.
+        </p>
+
+        <div class="footer-social">
+          <a href="tel:+917994274290" aria-label="Call us">
+            <svg viewBox="0 0 24 24" fill="none" stroke="var(--paper)" stroke-width="1.8">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+            </svg>
+          </a>
+
+          <a href="mailto:aoratostechsolutions@gmail.com" aria-label="Email us">
+            <svg viewBox="0 0 24 24" fill="none" stroke="var(--paper)" stroke-width="1.8">
+              <rect x="2" y="4" width="20" height="16" rx="2"/>
+              <path d="M22 6l-10 7L2 6"/>
+            </svg>
+          </a>
+
+          <a href="https://www.instagram.com/aoratostech?utm_source=qr&igsh=MW91dWc2M3FnZ3ZyNw%3D%3D" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="var(--paper)" stroke-width="1.8">
+              <rect x="2" y="2" width="20" height="20" rx="5"/>
+              <circle cx="12" cy="12" r="4"/>
+              <circle cx="17.5" cy="6.5" r="1"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="about.html">About us</a></li>
+          <li><a href="career.html">Careers</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Channels</h4>
+        <ul>
+          <li><a href="services.html#technology">Technology &amp; Development</a></li>
+          <li><a href="services.html#design-marketing">Design &amp; Marketing</a></li>
+          <li><a href="services.html#bpo">Business Process Outsourcing</a></li>
+          <li><a href="services.html#hr-finance">HR &amp; Finance</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="tel:+917994274290">+91 79942 74290</a></li>
+          <li><a href="mailto:aoratostechsolutions@gmail.com">aoratostechsolutions@gmail.com</a></li>
+          <li><a href="https://www.instagram.com/aoratostech?utm_source=qr&igsh=MW91dWc2M3FnZ3ZyNw%3D%3D" target="_blank">@aoratostech</a></li>
+          <li>Palarivattom, Kochi, Kerala, India</li>
+        </ul>
+      </div>
+
+    </div>
+
+  </div>
+</footer>
+
+</body>
+</html>
